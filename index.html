@@ -263,13 +263,18 @@ body::after{
 /* marquee tape */
 .tape{
   background:var(--volt);color:var(--black);overflow:hidden;white-space:nowrap;
-  padding:14px 0;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:5;
+  padding:14px 0;transform:rotate(-1.2deg);position:relative;z-index:5;
   border-top:3px solid var(--black);border-bottom:3px solid var(--black);
+  /* run wider than the viewport: rotating a 100%-wide bar pulls its corners
+     inward and leaves the section seam showing at both ends */
+  width:112vw;margin-left:-6vw;
 }
 .tape-track{display:inline-flex;gap:0;animation:scroll 26s linear infinite;will-change:transform}
 .tape span{font-family:var(--font-display);font-size:clamp(18px,2.4vw,26px);text-transform:uppercase;letter-spacing:.05em;padding:0 26px;display:inline-flex;align-items:center;gap:26px}
 .tape span::after{content:"×";font-family:var(--font-mono);font-weight:700}
-@keyframes scroll{to{transform:translateX(-50%)}}
+/* shift by exactly one copy's width, set in JS, so the loop point is seamless
+   no matter how many copies it took to outrun the viewport */
+@keyframes scroll{to{transform:translateX(calc(var(--shift,50%) * -1))}}
 .tape.dark{background:var(--coal-2);color:var(--steel);border-color:var(--steel-dk);transform:rotate(0)}
 .tape.dark span::after{color:var(--volt)}
 
@@ -512,12 +517,32 @@ a.photo-frame:hover{border-color:rgba(114,230,62,.5)}
    FOOTER
    ============================================================ */
 footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px var(--pad-x)}
-.foot{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
-.foot .mono{line-height:1.9}
-.foot-links{display:flex;gap:24px;flex-wrap:wrap}
-.foot-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);transition:color .25s}
-.foot-links a:hover{color:var(--volt)}
-.foot-base{max-width:1280px;margin:30px auto 0;padding-top:22px;border-top:1px solid var(--steel-dk);text-align:center}
+/* one grid, columns aligned to a shared top edge and a single spacing scale */
+.foot{
+  max-width:1280px;margin:0 auto;display:grid;
+  grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(26px,3.5vw,56px);align-items:start;
+}
+.foot-brand p{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;line-height:2;
+  text-transform:uppercase;color:var(--steel);margin-top:18px;max-width:34ch;
+}
+.foot-col{display:flex;flex-direction:column;gap:11px;min-width:0}
+.foot-col h4{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--volt);padding-bottom:11px;margin-bottom:3px;
+  border-bottom:1px solid var(--steel-dk);
+}
+.foot-col a{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--steel);transition:color .25s;
+}
+.foot-col a:hover{color:var(--chalk)}
+.foot-base{
+  max-width:1280px;margin:clamp(34px,4.5vw,54px) auto 0;padding-top:22px;
+  border-top:1px solid var(--steel-dk);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;
+}
+.foot-base p{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
 .foot-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
 .foot-by a{color:var(--volt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .25s}
 .foot-by a:hover{color:var(--chalk)}
@@ -534,6 +559,7 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
   .track-media{position:static;max-width:560px}
   .about-media{grid-template-columns:1fr 1fr;max-width:100%}
   .about-cols{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:1200px){
@@ -545,6 +571,8 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
   .why-row{grid-template-columns:1fr}
   .about-media{grid-template-columns:1fr}
   .about-cols{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .foot-base{justify-content:flex-start}
   .receipts{grid-template-columns:1fr;max-width:420px}
   .ig-grid{grid-template-columns:repeat(2,1fr)}
   .f-row{grid-template-columns:1fr}
@@ -1003,11 +1031,11 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
         <p class="sec-sub">The fastest way in is a text. Tell Coach DJ who you are and what you’re training for — he’ll take it from there.</p>
         <div class="contact-cards">
           <a class="ccard" href="sms:+16462298391">
-            <span><span class="lbl">Text / Call — Primary</span><span class="val" style="color:var(--gold)">(646) 229-8391</span></span>
+            <span><span class="lbl">Text / Call — Primary</span><span class="val" style="color:var(--volt)">(646) 229-8391</span></span>
             <span class="arr" aria-hidden="true">→</span>
           </a>
           <a class="ccard" href="tel:+16319040173">
-            <span><span class="lbl">Text / Call — Second line</span><span class="val" style="color:var(--gold)">(631) 904-0173</span></span>
+            <span><span class="lbl">Text / Call — Second line</span><span class="val" style="color:var(--volt)">(631) 904-0173</span></span>
             <span class="arr" aria-hidden="true">→</span>
           </a>
           <a class="ccard" href="https://maps.google.com/?q=42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">
@@ -1075,21 +1103,36 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
 <!-- FOOTER -->
 <footer>
   <div class="foot">
-    <div>
+    <div class="foot-brand">
       <a class="logo" href="#hero" aria-label="Back to top">
         <img class="logo-badge" src="assets/logo.png" width="256" height="256" alt="" aria-hidden="true">
         <span class="logo-word">GYM <em>GRINDZ</em></span>
       </a>
-      <p class="mono" style="margin-top:12px">Coach DJ · Durron Newman<br>The Lab · 42 Lowell Ave, Islip Terrace, NY 11752</p>
+      <p>Coach DJ · Durron Newman<br>The Lab · 42 Lowell Ave<br>Islip Terrace, NY 11752</p>
     </div>
-    <div class="foot-links">
+    <nav class="foot-col" aria-label="Footer">
+      <h4>Explore</h4>
+      <a href="#about">About DJ</a>
+      <a href="#system">The System</a>
+      <a href="#athletes">Athletes</a>
+      <a href="#adults">Adult Fitness</a>
+      <a href="#packages">Packages</a>
+      <a href="#results">Results</a>
+    </nav>
+    <div class="foot-col">
+      <h4>Contact</h4>
       <a href="sms:+16462298391">(646) 229-8391</a>
       <a href="tel:+16319040173">(631) 904-0173</a>
-      <a href="https://instagram.com/gym_grindz_fit" target="_blank" rel="noopener">@gym_grindz_fit</a>
+      <a href="https://maps.google.com/?q=42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">Get directions</a>
     </div>
-    <p class="mono">© <span id="year"></span> Gym Grindz.<br>Grind now. Shine on game day.</p>
+    <div class="foot-col">
+      <h4>Follow</h4>
+      <a href="https://instagram.com/gym_grindz_fit" target="_blank" rel="noopener">@gym_grindz_fit</a>
+      <a href="#book">Book a session</a>
+    </div>
   </div>
   <div class="foot-base">
+    <p>© <span id="year"></span> Gym Grindz — Grind now. Shine on game day.</p>
     <p class="foot-by">Powered by <a href="https://minutemenmarketing.com" target="_blank" rel="noopener">Minutemen Marketing</a></p>
   </div>
 </footer>
@@ -1164,13 +1207,31 @@ menu.querySelectorAll("a").forEach(function(a){
 
 /* ---------- TAPES ---------- */
 var words = ["Speed","Strength","Mobility","Mindset","Agility","Recovery","Team Training","Personal Training","Sports Performance","Adult Fitness"];
+var TAPE_PPS = 69;                 /* px per second — matches the original 26s cycle */
 function fillTape(id){
   var t = document.getElementById(id);
   if(!t) return;
-  var html = words.map(function(w){ return "<span>"+w+"</span>"; }).join("");
-  t.innerHTML = html + html; /* duplicate for seamless -50% loop */
+  var one = words.map(function(w){ return "<span>"+w+"</span>"; }).join("");
+  t.style.animation = "none";
+  t.innerHTML = one;
+  var copy = t.scrollWidth;        /* width of a single pass of the word list */
+  if(!copy) return;
+  /* Enough copies that the strip still spans the screen when it jumps back a
+     copy. Two was fine at 1280 but left a blank gap on wider monitors. */
+  var copies = Math.max(2, Math.ceil(innerWidth / copy) + 2);
+  var html = "";
+  for(var i = 0; i < copies; i++) html += one;
+  t.innerHTML = html;
+  t.style.setProperty("--shift", copy + "px");
+  void t.offsetWidth;              /* reflow so the restarted animation takes */
+  t.style.animation = "";          /* back to the stylesheet animation... */
+  t.style.animationDuration = (copy / TAPE_PPS).toFixed(2) + "s";  /* ...then hold the speed */
 }
-fillTape("tape1"); fillTape("tape2");
+function fillTapes(){ fillTape("tape1"); fillTape("tape2"); }
+fillTapes();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fillTapes); }  /* widths shift once Anton loads */
+var tapeRT;
+addEventListener("resize", function(){ clearTimeout(tapeRT); tapeRT = setTimeout(fillTapes, 220); }, {passive:true});
 
 /* ---------- STOPWATCH (runs even with reduced motion — it's content, not decoration; just ticks gently) ---------- */
 (function(){
