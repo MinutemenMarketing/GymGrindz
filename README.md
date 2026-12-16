@@ -91,7 +91,8 @@ Taglines used on the page come from Gym Grindz's own materials: *"Grind now. Shi
 
 **Coach DJ — Durron Newman**
 Text or call: (646) 229-8391 · (631) 904-0173
-The Lab — 42 Lowell Ave, Islip Terrace, NY 11752
+Gym Grindz Fitness (The Lab) — 42 Lowell Ave, Islip Terrace, NY 11752
+Map and directions links resolve to the Google Maps business listing, not a bare address pin.
 Instagram: [@gym_grindz_fit](https://instagram.com/gym_grindz_fit)
 
 ---

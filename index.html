@@ -487,6 +487,25 @@ a.photo-frame:hover{border-color:rgba(114,230,62,.5)}
 .ccard .arr{color:var(--volt);font-size:20px;flex:none}
 
 .form-card{border:1px solid var(--steel-dk);background:var(--coal);padding:clamp(28px,4vw,44px)}
+/* map card — sits under the booking form and closes the gap at the foot of the page */
+.map-card{
+  grid-column:1/-1;margin-top:clamp(26px,3.5vw,46px);
+  border:1px solid var(--steel-dk);background:var(--coal);
+}
+.map-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;
+  padding:18px 20px;border-bottom:1px solid var(--steel-dk);
+}
+.map-name{
+  display:block;font-family:var(--font-display);font-size:20px;text-transform:uppercase;
+  letter-spacing:.04em;line-height:1.1;color:var(--chalk);
+}
+.map-addr{
+  display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--steel);margin-top:7px;
+}
+.map-frame{position:relative;aspect-ratio:21/8;background:var(--coal-2);border-top:2px solid var(--volt)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .form-card .mono{display:block;margin-bottom:26px;line-height:1.9}
 .form-card .mono b{color:var(--volt)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -571,6 +590,8 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
   .why-row{grid-template-columns:1fr}
   .about-media{grid-template-columns:1fr}
   .about-cols{grid-template-columns:1fr}
+  .map-head .btn{width:100%}
+  .map-frame{aspect-ratio:4/3}
   .foot{grid-template-columns:1fr}
   .foot-base{justify-content:flex-start}
   .receipts{grid-template-columns:1fr;max-width:420px}
@@ -1038,8 +1059,8 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
             <span><span class="lbl">Text / Call — Second line</span><span class="val" style="color:var(--volt)">(631) 904-0173</span></span>
             <span class="arr" aria-hidden="true">→</span>
           </a>
-          <a class="ccard" href="https://maps.google.com/?q=42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">
-            <span><span class="lbl">The Lab — Training location</span><span class="val">42 Lowell Ave, Islip Terrace, NY</span></span>
+          <a class="ccard" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gym+Grindz+Fitness,+42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">
+            <span><span class="lbl">Gym Grindz Fitness — The Lab</span><span class="val">42 Lowell Ave, Islip Terrace, NY</span></span>
             <span class="arr" aria-hidden="true">→</span>
           </a>
           <a class="ccard" href="https://instagram.com/gym_grindz_fit" target="_blank" rel="noopener">
@@ -1094,6 +1115,21 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
           <p class="form-note">Opens your messaging app with the text pre-written to (646) 229-8391 — hit send and you’re in motion.</p>
         </form>
       </div>
+      <figure class="map-card reveal">
+          <figcaption class="map-head">
+            <span>
+              <span class="map-name">Gym Grindz Fitness</span>
+              <span class="map-addr">42 Lowell Ave, Islip Terrace, NY 11752</span>
+            </span>
+            <a class="btn btn-volt btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gym+Grindz+Fitness,+42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
+          </figcaption>
+          <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=Gym+Grindz+Fitness,+42+Lowell+Ave,+Islip+Terrace,+NY+11752&amp;output=embed"
+            title="Map showing Gym Grindz Fitness at 42 Lowell Ave, Islip Terrace, NY 11752"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -1123,7 +1159,7 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
       <h4>Contact</h4>
       <a href="sms:+16462298391">(646) 229-8391</a>
       <a href="tel:+16319040173">(631) 904-0173</a>
-      <a href="https://maps.google.com/?q=42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">Get directions</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gym+Grindz+Fitness,+42+Lowell+Ave,+Islip+Terrace,+NY+11752" target="_blank" rel="noopener">Get directions</a>
     </div>
     <div class="foot-col">
       <h4>Follow</h4>
