@@ -474,6 +474,9 @@ a.photo-frame:hover{border-color:rgba(114,230,62,.5)}
    ============================================================ */
 #contact{background:var(--coal-2);border-top:1px solid var(--steel-dk)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px)}
+/* the form runs shorter than the contact column beside it, so drop it onto the
+   same bottom line rather than leaving a void under it */
+@media(min-width:1025px){ .contact-grid > #book{align-self:end} }
 .contact-title{font-size:clamp(48px,7vw,96px)}
 .contact-cards{display:flex;flex-direction:column;gap:14px;margin-top:36px}
 .ccard{
