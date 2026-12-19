@@ -278,6 +278,22 @@ body::after{
 .tape.dark{background:var(--coal-2);color:var(--steel);border-color:var(--steel-dk);transform:rotate(0)}
 .tape.dark span::after{color:var(--volt)}
 
+/* The hero/About tape IS the divider. A zero-height slot puts the hero's bottom
+   edge and the About section's top edge on the same line, and the bar is centred
+   on that line so the seam runs through its middle instead of beside it. */
+/* pointer-events: the bar now overlaps the foot of the hero and the head of
+   About, and it is decorative, so it must not swallow clicks there */
+.tape-seam{position:relative;height:0;z-index:6;pointer-events:none}
+.tape-seam .tape{
+  position:absolute;left:0;top:0;
+  transform:translateY(-50%) rotate(-1.2deg);
+}
+/* past ~3100px the rotation lifts the bar's ends further than half its own
+   height, which would uncover the seam at the far left and right */
+@media(min-width:2200px){
+  .tape-seam .tape{transform:translateY(-50%) rotate(-.7deg)}
+}
+
 /* ============================================================
    ABOUT DJ
    ============================================================ */
@@ -473,7 +489,9 @@ a.photo-frame:hover{border-color:rgba(114,230,62,.5)}
    CONTACT + FORM
    ============================================================ */
 #contact{background:var(--coal-2);border-top:1px solid var(--steel-dk)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px)}
+/* row spacing is declared per row below, so the form→map gap can be halved
+   without touching the column gap or the cards→form gap when stacked */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,7vw,100px);row-gap:0}
 /* the form runs shorter than the contact column beside it, so drop it onto the
    same bottom line rather than leaving a void under it */
 @media(min-width:1025px){ .contact-grid > #book{align-self:end} }
@@ -492,7 +510,10 @@ a.photo-frame:hover{border-color:rgba(114,230,62,.5)}
 .form-card{border:1px solid var(--steel-dk);background:var(--coal);padding:clamp(28px,4vw,44px)}
 /* map card — sits under the booking form and closes the gap at the foot of the page */
 .map-card{
-  grid-column:1/-1;margin-top:clamp(26px,3.5vw,46px);
+  grid-column:1/-1;
+  /* half the old form→map gap: the row gap clamp(40px,7vw,100px) plus the old
+     clamp(26px,3.5vw,46px) margin, each halved, so it is exactly 50% at every width */
+  margin-top:calc(clamp(20px,3.5vw,50px) + clamp(13px,1.75vw,23px));
   border:1px solid var(--steel-dk);background:var(--coal);
 }
 .map-head{
@@ -583,6 +604,9 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
   .about-cols{grid-template-columns:repeat(2,1fr)}
   .foot{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:1fr}
+  /* stacked: keep the original cards→form gap (row-gap is zeroed so the
+     form→map gap can be halved on its own) */
+  .contact-grid > #book{margin-top:clamp(40px,7vw,100px)}
 }
 @media(max-width:1200px){
   .nav-links{display:none}
@@ -708,9 +732,11 @@ footer{background:var(--black);border-top:1px solid var(--steel-dk);padding:44px
   </div>
 </section>
 
-<!-- TAPE -->
-<div class="tape" aria-hidden="true">
-  <div class="tape-track" id="tape1"></div>
+<!-- TAPE — straddles the hero / Meet the Coach seam and covers it -->
+<div class="tape-seam" aria-hidden="true">
+  <div class="tape">
+    <div class="tape-track" id="tape1"></div>
+  </div>
 </div>
 
 <!-- ABOUT DJ -->
